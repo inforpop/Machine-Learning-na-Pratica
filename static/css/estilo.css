@@ -1,0 +1,74 @@
+:root {
+  --azul: #0b2545; --azul2: #13315c; --ouro: #f2b705; --verde: #8bc34a;
+  --fundo: #f3f5f9; --cartao: #ffffff; --texto: #1d2433; --suave: #5b6578;
+  --quantico: #5b2a86; --quantico2: #8e44ad; --borda: #dde2ec;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--fundo); color: var(--texto); }
+a { color: inherit; }
+
+.topo { background: linear-gradient(120deg, var(--azul), var(--azul2)); color: #fff;
+  padding: 18px 28px; display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; justify-content: space-between; }
+.topo h1 { margin: 0; font-size: 1.7rem; }
+.topo p { margin: 4px 0 0; opacity: .85; }
+.contatos { display: flex; flex-direction: column; gap: 3px; font-size: .92rem; }
+.contatos a { color: var(--ouro); text-decoration: none; }
+.contatos a:hover { text-decoration: underline; }
+
+.destaque { background: #2b1d0e; display: flex; justify-content: center; padding: 10px; }
+.destaque img { max-width: 100%; max-height: 240px; border-radius: 8px; box-shadow: 0 4px 18px #0006; }
+
+.abas { display: flex; gap: 6px; padding: 14px 28px 0; background: var(--fundo); position: sticky; top: 0; z-index: 5; }
+.aba { border: none; padding: 12px 22px; font-size: 1rem; font-weight: 600; cursor: pointer;
+  border-radius: 10px 10px 0 0; background: #dfe4ee; color: var(--suave); }
+.aba.ativa { background: var(--cartao); color: var(--azul); box-shadow: 0 -2px 0 var(--ouro) inset; }
+.aba[data-aba="quantica"].ativa { color: var(--quantico); box-shadow: 0 -2px 0 var(--quantico2) inset; }
+
+main { padding: 0 28px 28px; }
+.painel { display: none; background: var(--cartao); border-radius: 0 12px 12px 12px; padding: 20px; }
+.painel.ativo { display: block; }
+.intro { color: var(--suave); margin-top: 0; }
+
+.cartao { border: 1px solid var(--borda); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+.cartao h2 { margin: 0 0 10px; font-size: 1.2rem; color: var(--azul); }
+.cartao.quantico h2 { color: var(--quantico); }
+.nota { font-size: .9rem; color: var(--suave); margin: -4px 0 10px; }
+
+.controles { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; }
+.controles label { display: flex; flex-direction: column; font-size: .85rem; color: var(--suave); gap: 4px; }
+.controles select, .controles input[type=number] { padding: 7px 9px; border: 1px solid var(--borda); border-radius: 7px; font-size: .95rem; min-width: 120px; }
+.botoes { display: flex; gap: 8px; }
+button[type=submit], .secundario { padding: 9px 18px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
+  background: var(--azul); color: #fff; }
+.secundario { background: var(--ouro); color: var(--azul); }
+.quantico button[type=submit] { background: var(--quantico); }
+button:disabled { opacity: .6; cursor: wait; }
+
+.resultado:empty { display: none; }
+.resultado { margin-top: 16px; }
+.metricas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.metrica { background: var(--fundo); border-radius: 10px; padding: 10px 14px; min-width: 120px; }
+.metrica span { display: block; font-size: .78rem; color: var(--suave); }
+.metrica b { font-size: 1.35rem; color: var(--azul); }
+.quantico .metrica b { color: var(--quantico); }
+.metrica.destaque-q { border-left: 4px solid var(--quantico2); }
+.metrica.destaque-c { border-left: 4px solid var(--azul); }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.bloco h3 { font-size: .95rem; margin: 0 0 8px; color: var(--suave); }
+.grafico { position: relative; height: 300px; }
+
+table.matriz { border-collapse: collapse; font-size: .85rem; }
+table.matriz th, table.matriz td { padding: 6px 9px; text-align: center; border: 1px solid #fff; }
+table.matriz th { background: var(--fundo); font-weight: 600; }
+
+pre.circuito { background: #1b1030; color: #e5d8ff; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: .82rem; line-height: 1.35; }
+.erro { color: #b00020; font-weight: 600; }
+.carregando { color: var(--suave); font-style: italic; }
+
+.rodape { text-align: center; padding: 18px; color: var(--suave); font-size: .9rem; }
+
+@media (max-width: 640px) {
+  .topo, main, .abas { padding-left: 12px; padding-right: 12px; }
+  .aba { padding: 10px 12px; font-size: .9rem; }
+}

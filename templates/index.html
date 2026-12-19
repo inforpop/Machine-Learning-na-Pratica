@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine Learning na Prática — Clássica e Quântica | Pedro Paulo Ribeiro</title>
+  <meta name="description" content="Machine Learning na Prática com Projetos em Python: dashboard Flask com Computação Clássica e Computação Quântica.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-titulo">
+    <h1>🤖 Machine Learning na Prática</h1>
+    <p>Projetos em Python · Dashboard Flask · Computação Clássica e Computação Quântica</p>
+  </div>
+  <div class="contatos">
+    <strong>📞 Meus Contatos:</strong>
+    <a href="{{ contatos.site }}" target="_blank" rel="noopener">{{ contatos.site_texto }}</a>
+    <span>📱 WhatsApp: <a href="{{ contatos.whatsapp }}" target="_blank" rel="noopener">{{ contatos.whatsapp_texto }}</a></span>
+    <span>✉️ Email: <a href="mailto:{{ contatos.email }}">{{ contatos.email }}</a></span>
+    <span>🔗 LinkedIn: <a href="{{ contatos.linkedin }}" target="_blank" rel="noopener">{{ contatos.linkedin_texto }}</a></span>
+  </div>
+</header>
+
+<section class="destaque">
+  <img src="{{ url_for('static', filename='img/destaque.png') }}"
+       alt="Qualidade, Agilidade e Simplicidade — Diploma de Graduação em Ciência de Dados de Pedro Paulo Ribeiro">
+</section>
+
+<nav class="abas" role="tablist">
+  <button class="aba ativa" data-aba="classica" role="tab">💻 Computação Clássica</button>
+  <button class="aba" data-aba="quantica" role="tab">⚛️ Computação Quântica</button>
+</nav>
+
+<main>
+<!-- ======================================================= CLÁSSICA -->
+<section id="classica" class="painel ativo">
+  <p class="intro">Algoritmos de <b>scikit-learn</b> em conjuntos de dados públicos.
+    Escolha os parâmetros, treine e veja as métricas, a matriz de confusão e os gráficos.</p>
+
+  <article class="cartao">
+    <h2>1. Classificação supervisionada</h2>
+    <form class="controles" data-rota="/api/classico/classificar" data-saida="res-classif">
+      <label>Conjunto de dados
+        <select name="dataset">{% for k, v in datasets.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select></label>
+      <label>Algoritmo
+        <select name="algoritmo">{% for k, v in classificadores.items() %}<option value="{{k}}" {% if k=='floresta' %}selected{% endif %}>{{v}}</option>{% endfor %}</select></label>
+      <label>Teste: <output>25%</output>
+        <input type="range" name="teste" min="0.1" max="0.5" step="0.05" value="0.25" data-pct></label>
+      <label>Semente <input type="number" name="seed" value="42" min="0" max="9999"></label>
+      <div class="botoes">
+        <button type="submit">▶ Treinar</button>
+        <button type="button" class="secundario" data-rota-alt="/api/classico/comparar">📊 Comparar todos</button>
+      </div>
+    </form>
+    <div id="res-classif" class="resultado"></div>
+  </article>
+
+  <article class="cartao">
+    <h2>2. Regressão — Diabetes</h2>
+    <form class="controles" data-rota="/api/classico/regressao" data-saida="res-regr">
+      <label>Algoritmo
+        <select name="algoritmo">{% for k, v in regressores.items() %}<option value="{{k}}" {% if k=='floresta' %}selected{% endif %}>{{v}}</option>{% endfor %}</select></label>
+      <label>Teste: <output>25%</output>
+        <input type="range" name="teste" min="0.1" max="0.5" step="0.05" value="0.25" data-pct></label>
+      <label>Semente <input type="number" name="seed" value="42" min="0" max="9999"></label>
+      <div class="botoes"><button type="submit">▶ Treinar</button></div>
+    </form>
+    <div id="res-regr" class="resultado"></div>
+  </article>
+
+  <article class="cartao">
+    <h2>3. Agrupamento não supervisionado</h2>
+    <form class="controles" data-rota="/api/classico/agrupamento" data-saida="res-agrup">
+      <label>Conjunto de dados
+        <select name="dataset">{% for k, v in datasets.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select></label>
+      <label>Método
+        <select name="metodo"><option value="kmeans">K-Means</option><option value="hierarquico">Hierárquico (Ward)</option></select></label>
+      <label>Grupos (k) <input type="number" name="k" value="3" min="2" max="10"></label>
+      <div class="botoes"><button type="submit">▶ Agrupar</button></div>
+    </form>
+    <div id="res-agrup" class="resultado"></div>
+  </article>
+</section>
+
+<!-- ======================================================== QUÂNTICA -->
+<section id="quantica" class="painel">
+  <p class="intro">Machine Learning quântico em um <b>simulador de vetor de estado</b> escrito em NumPy
+    (portas H, RY, RZ e CNOT). Tarefas binárias com um atributo por qubit (redução por PCA),
+    comparadas com o equivalente clássico.</p>
+
+  <article class="cartao quantico">
+    <h2>1. SVM com Kernel Quântico</h2>
+    <p class="nota">Os dados são codificados no mapa de atributos ZZ; o kernel é a sobreposição
+      K(x,x′) = |⟨φ(x)|φ(x′)⟩|² entre os estados quânticos.</p>
+    <form class="controles" data-rota="/api/quantico/kernel" data-saida="res-kernel">
+      <label>Conjunto de dados
+        <select name="dataset">{% for k, v in datasets.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select></label>
+      <label>Qubits <input type="number" name="qubits" value="3" min="2" max="5"></label>
+      <label>Repetições do mapa <input type="number" name="reps" value="2" min="1" max="4"></label>
+      <label>Largura de banda: <output>0.3</output>
+        <input type="range" name="banda" min="0.05" max="1" step="0.05" value="0.3" data-val></label>
+      <div class="botoes"><button type="submit">⚛ Executar</button></div>
+    </form>
+    <div id="res-kernel" class="resultado"></div>
+  </article>
+
+  <article class="cartao quantico">
+    <h2>2. Classificador Variacional Quântico (VQC)</h2>
+    <p class="nota">Circuito parametrizado treinado com a regra de deslocamento de parâmetros
+      (parameter-shift) e o otimizador Adam. A previsão é a probabilidade de medir |1⟩ no qubit 0.</p>
+    <form class="controles" data-rota="/api/quantico/vqc" data-saida="res-vqc">
+      <label>Conjunto de dados
+        <select name="dataset">{% for k, v in datasets.items() %}<option value="{{k}}" {% if k=='cancer' %}selected{% endif %}>{{v}}</option>{% endfor %}</select></label>
+      <label>Qubits <input type="number" name="qubits" value="3" min="2" max="4"></label>
+      <label>Camadas <input type="number" name="camadas" value="2" min="1" max="3"></label>
+      <label>Épocas <input type="number" name="epocas" value="40" min="5" max="80"></label>
+      <label>Taxa de aprendizado <input type="number" name="taxa" value="0.1" min="0.01" max="0.5" step="0.01"></label>
+      <div class="botoes"><button type="submit">⚛ Treinar</button></div>
+    </form>
+    <div id="res-vqc" class="resultado"></div>
+  </article>
+
+  <article class="cartao quantico">
+    <h2>3. K-Means Quântico (teste SWAP)</h2>
+    <p class="nota">Cada ponto vira um estado por codificação em amplitude; a distância ao centróide
+      vem do teste SWAP, com ruído de medição definido pelo número de shots.</p>
+    <form class="controles" data-rota="/api/quantico/kmeans" data-saida="res-kmq">
+      <label>Conjunto de dados
+        <select name="dataset">{% for k, v in datasets.items() %}<option value="{{k}}">{{v}}</option>{% endfor %}</select></label>
+      <label>Grupos (k) <input type="number" name="k" value="3" min="2" max="10"></label>
+      <label>Qubits por estado <input type="number" name="qubits" value="2" min="1" max="4"></label>
+      <label>Shots <input type="number" name="shots" value="1024" min="0" max="100000" step="128"></label>
+      <div class="botoes"><button type="submit">⚛ Agrupar</button></div>
+    </form>
+    <div id="res-kmq" class="resultado"></div>
+  </article>
+</section>
+</main>
+
+<footer class="rodape">
+  © Pedro Paulo Ribeiro · <a href="{{ contatos.site }}" target="_blank" rel="noopener">{{ contatos.site_texto }}</a>
+  · Qualidade · Agilidade · Simplicidade
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
